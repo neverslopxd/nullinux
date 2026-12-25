@@ -1,457 +1,270 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jabx Linux — Minimalist KISS Distribution</title>
-  <style>
-    :root {
-      --bg: #09080d;
-      --surface: #110f1a;
-      --surface-hover: #181524;
-      --border: #262138;
-      --border-glow: #7c3aed;
-      --text: #e2e0ec;
-      --muted: #8b85a1;
-      --accent: #a855f7;
-      --accent-bright: #c084fc;
-      --cyan: #818cf8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.14), transparent 55%),
-        linear-gradient(rgba(38, 33, 56, 0.25) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(38, 33, 56, 0.25) 1px, transparent 1px);
-      background-size: 100% 100%, 32px 32px, 32px 32px;
-      color: var(--text);
-      font-family: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
-      line-height: 1.65;
-      font-size: 15px;
-      padding: 2rem 1.25rem;
-      min-height: 100vh;
-    }
-
-    .container {
-      max-width: 840px;
-      margin: 0 auto;
-    }
-
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1.25rem;
-      margin-bottom: 3rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .logo {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-    }
-
-    .logo span {
-      color: var(--accent-bright);
-      text-shadow: 0 0 12px rgba(192, 132, 252, 0.45);
-    }
-
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      margin-left: 1.4rem;
-      font-size: 0.9rem;
-      transition: color 0.2s, text-shadow 0.2s;
-    }
-
-    nav a:hover, nav a.active {
-      color: var(--accent-bright);
-      text-shadow: 0 0 10px rgba(192, 132, 252, 0.4);
-    }
-
-    .hero {
-      margin-bottom: 3.5rem;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 2rem;
-      align-items: center;
-    }
-
-    @media (max-width: 680px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
-      .ascii-box {
-        order: -1;
-        justify-self: start;
-      }
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--accent-bright);
-      padding: 0.25rem 0.75rem;
-      font-size: 0.8rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      background: var(--accent-bright);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--accent-bright);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
-    }
-
-    h1 {
-      font-size: 2.1rem;
-      line-height: 1.2;
-      margin-bottom: 1rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-    }
-
-    h1 span {
-      background: linear-gradient(90deg, var(--accent-bright), var(--cyan));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      max-width: 560px;
-      margin-bottom: 1.75rem;
-    }
-
-    .ascii-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 1.15rem 1.35rem;
-      transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
-    }
-
-    .ascii-box:hover {
-      border-color: var(--border-glow);
-      box-shadow: 0 0 24px rgba(124, 58, 237, 0.22);
-      transform: translateY(-2px);
-    }
-
-    .ascii-art {
-      color: var(--accent-bright);
-      text-shadow: 0 0 10px rgba(192, 132, 252, 0.35);
-      font-size: 0.88rem;
-      line-height: 1.25;
-      white-space: pre;
-      user-select: none;
-    }
-
-    .actions {
-      display: flex;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.65rem 1.2rem;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.9rem;
-      transition: all 0.2s;
-    }
-
-    .btn-primary {
-      border-color: var(--accent);
-      background: rgba(168, 85, 247, 0.12);
-      color: var(--accent-bright);
-    }
-
-    .btn:hover {
-      border-color: var(--accent-bright);
-      box-shadow: 0 0 16px rgba(168, 85, 247, 0.25);
-      transform: translateY(-1px);
-    }
-
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      margin-bottom: 3.5rem;
-    }
-
-    @media (max-width: 600px) {
-      .metrics { grid-template-columns: 1fr; }
-    }
-
-    .metric {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 1rem 1.2rem;
-      transition: border-color 0.2s;
-    }
-
-    .metric:hover {
-      border-color: var(--border-glow);
-    }
-
-    .metric-val {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--accent-bright);
-    }
-
-    .metric-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    section {
-      margin-bottom: 3.25rem;
-    }
-
-    h2 {
-      font-size: 1.1rem;
-      color: var(--accent-bright);
-      margin-bottom: 1.1rem;
-      text-transform: lowercase;
-    }
-
-    h2::before {
-      content: ":: ";
-      color: var(--muted);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 1.2rem;
-      transition: border-color 0.2s, background 0.2s, transform 0.2s;
-    }
-
-    .card:hover {
-      border-color: var(--border-glow);
-      background: var(--surface-hover);
-      transform: translateY(-2px);
-    }
-
-    .card h3 {
-      font-size: 0.95rem;
-      margin-bottom: 0.5rem;
-      color: var(--text);
-    }
-
-    .card p {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .terminal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 1.15rem;
-    }
-
-    .cmd-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.55rem 0;
-      border-bottom: 1px dashed var(--border);
-      gap: 1rem;
-    }
-
-    .cmd-row:last-child {
-      border-bottom: none;
-    }
-
-    .cmd-code {
-      color: var(--accent-bright);
-      font-size: 0.9rem;
-    }
-
-    .cmd-desc {
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    .copy-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.75rem;
-      padding: 0.22rem 0.55rem;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .copy-btn:hover {
-      color: var(--accent-bright);
-      border-color: var(--accent-bright);
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1.5rem;
-      color: var(--muted);
-      font-size: 0.85rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    footer a {
-      color: var(--accent-bright);
-      text-decoration: none;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nul linux</title>
+    <style>
+        body {
+            max-width: 760px;
+            margin: 40px auto;
+            padding: 0 20px;
+            font-family: monospace;
+            font-size: 14px;
+            line-height: 1.55;
+            color: #d4d4d8;
+            background: #050505;
+        }
+        a {
+            color: #a855f7;
+            text-decoration: underline;
+        }
+        a:hover {
+            color: #d8b4fe;
+        }
+        h1, h2, h3 {
+            font-size: 14px;
+            font-weight: bold;
+            color: #a855f7;
+            margin-top: 2.2em;
+            margin-bottom: 0.6em;
+        }
+        h1 {
+            margin-top: 0;
+            font-size: 16px;
+        }
+        pre {
+            background: #0d0a12;
+            border: 1px solid #3b0764;
+            border-left: 3px solid #7e22ce;
+            padding: 10px 14px;
+            overflow-x: auto;
+            margin: 0.9em 0;
+            color: #e9d5ff;
+        }
+        code {
+            background: #140d1f;
+            color: #c084fc;
+            padding: 1px 5px;
+            border: 1px solid #2e1065;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid #2e1065;
+            margin: 2em 0;
+        }
+        ul {
+            padding-left: 18px;
+        }
+        li {
+            margin-bottom: 0.4em;
+        }
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 1.5em 0 2em 0;
+        }
+        .btn {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #09060d;
+            color: #d8b4fe;
+            border: 1px solid #6b21a8;
+            text-decoration: none;
+        }
+        .btn:hover {
+            background: #1a0b2e;
+            border-color: #a855f7;
+            color: #ffffff;
+        }
+        .logo {
+            background: transparent;
+            border: none;
+            padding: 0;
+            color: #a855f7;
+            font-weight: bold;
+            line-height: 1.25;
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <a href="index.html" class="logo">jabx<span>linux</span></a>
-      <nav>
-        <a href="index.html" class="active">home</a>
-        <a href="wiki.html">wiki</a>
-        <a href="recipes.html">recipes & contacts</a>
-        <a href="portfolio.html">portfolio</a>
-      </nav>
-    </header>
 
-    <main>
-      <div class="hero">
-        <div>
-          <div class="badge"><span class="dot"></span> x86_64 // musl + dinit + jab</div>
-          <h1>Zero bloat. <span>Pure control.</span> Built in Rust.</h1>
-          <p class="subtitle">
-            Jabx Linux is an independent, source-based KISS distribution engineered for speed and clarity.
-            Bring your own Linux kernel, manage packages with <strong>jab</strong>, and run a rock-solid userland.
-          </p>
-          <div class="actions">
-            <a href="wiki.html" class="btn btn-primary">Read Installation Wiki</a>
-            <a href="recipes.html" class="btn">Write Custom Recipes</a>
-          </div>
-        </div>
+<pre class="logo">
+          .
+         ":"
+       ___:____     |"\/"|
+     ,'        `.    \  /
 
-        <div class="ascii-box" title="Jabx Linux Web Emblem">
-          <pre class="ascii-art">    \_______/
- `.,-'\_____/`-.,'
-  /`..'\ _ /`.,'\
- /  /`.,' `.,'\  \
-/__/__/     \__\__\__
-\  \  \     /  /  /
- \  \,'`._,'`./  /
-  \,'`./___\,'`./
- ,'`-./_____\,-'`.
-     /       \</pre>
-        </div>
-      </div>
+     |  O        \___/  |
+   ~^~^~^~^~^~^~^~^~^~^~^~^~
+   nul linux // by neverslop
+</pre>
 
-      <div class="metrics">
-        <div class="metric">
-          <div class="metric-val">~18 MB</div>
-          <div class="metric-label">Compressed Stage3 Rootfs</div>
-        </div>
-        <div class="metric">
-          <div class="metric-val">~55 MB</div>
-          <div class="metric-label">Idle RAM Footprint</div>
-        </div>
-        <div class="metric">
-          <div class="metric-val">100%</div>
-          <div class="metric-label">Kernel Agnostic Userland</div>
-        </div>
-      </div>
+    <p>minimalist kiss rolling distro for x86_64. made from scratch. no systemd, no bloat, no magic.</p>
 
-      <section>
-        <h2>architecture</h2>
-        <div class="grid">
-          <div class="card">
-            <h3>Preinstalled jab</h3>
-            <p>Written from scratch in Rust. Syncs recipes directly from GitHub, resolves dependencies, and tracks clean file manifests.</p>
-          </div>
-          <div class="card">
-            <h3>dinit & jabinit</h3>
-            <p>Ships with fast dinit service supervision by default, with optional drop-in support for custom Rust PID 1 (jabinit).</p>
-          </div>
-          <div class="card">
-            <h3>Bring Your Kernel</h3>
-            <p>No bloated distro kernels. Compile vanilla or custom Linux kernels tailored strictly to your own hardware.</p>
-          </div>
-        </div>
-      </section>
+    <div class="nav">
+        <a class="btn" href="#download">download iso</a>
+        <a class="btn" href="#install">install wiki</a>
+        <a class="btn" href="#pkg">nul-pkg</a>
+        <a class="btn" href="#kernel">build kernel</a>
+        <a class="btn" href="#logo">ascii logo</a>
+        <a class="btn" href="https://github.com/neverslopxd/nul-linux">github repo</a>
+    </div>
 
-      <section>
-        <h2>jab quickstart</h2>
-        <div class="terminal">
-          <div class="cmd-row">
-            <div>
-              <div class="cmd-code">$ sudo jab i busybox</div>
-              <div class="cmd-desc">Resolve dependencies, build from source, and install a package</div>
-            </div>
-            <button class="copy-btn" onclick="copyCmd(this, 'sudo jab i busybox')">copy</button>
-          </div>
-          <div class="cmd-row">
-            <div>
-              <div class="cmd-code">$ sudo jab u -f</div>
-              <div class="cmd-desc">Sync GitHub recipe tree and perform a full system rebuild</div>
-            </div>
-            <button class="copy-btn" onclick="copyCmd(this, 'sudo jab u -f')">copy</button>
-          </div>
-          <div class="cmd-row">
-            <div>
-              <div class="cmd-code">$ sudo jab r -p busybox</div>
-              <div class="cmd-desc">Remove an installed program cleanly via its manifest</div>
-            </div>
-            <button class="copy-btn" onclick="copyCmd(this, 'sudo jab r -p busybox')">copy</button>
-          </div>
-        </div>
-      </section>
-    </main>
+    <hr>
 
-    <footer>
-      <div>Jabx Linux Project — Niche KISS Distribution</div>
-      <div>Maintained by <a href="https://github.com/d3sydev" target="_blank" rel="noopener">d3sydev</a></div>
-    </footer>
-  </div>
+    <h2>what is inside</h2>
+    <ul>
+        <li><b>init:</b> busybox init + simple posix sh scripts.</li>
+        <li><b>base:</b> musl libc + busybox + lts linux kernel.</li>
+        <li><b>pkg manager:</b> <code>nul-pkg</code> written in rust by me. build from source or install tar in one command.</li>
+        <li><b>strap:</b> <code>nul-strap</code> small posix sh script for make root folders (optional, u can do manual).</li>
+        <li><b>license:</b> gpl-2.0.</li>
+    </ul>
 
-  <script>
-    function copyCmd(btn, text) {
-      navigator.clipboard.writeText(text);
-      const old = btn.textContent;
-      btn.textContent = "copied";
-      setTimeout(() => { btn.textContent = old; }, 1200);
-    }
-  </script>
+    <hr>
+
+    <h2 id="download">download</h2>
+    <pre>iso:     nul-linux-rolling-x86_64.iso
+arch:    x86_64
+release: rolling (v0.1)
+sha256:  ed389f62818fa370dfb2bd594ddfcfb56d23c4856bb1fd7bf0b97f7e5026d127</pre>
+
+    <p>
+        <a class="btn" href="https://github.com">get iso on github releases</a>
+    </p>
+
+    <p>test in qemu:</p>
+    <pre>qemu-system-x86_64 -cdrom nul-linux-rolling-x86_64.iso -m 1G -enable-kvm</pre>
+
+    <hr>
+
+    <h2 id="install">wiki: install</h2>
+    <p>boot iso. u get root shell right away and network starts auto.</p>
+
+    <h3>1. disk and mount</h3>
+    <p>check disk name with <code>lsblk</code>. make partitions with <code>cfdisk /dev/sda</code> (512m boot + rest for root):</p>
+    <pre>mkfs.fat -F32 /dev/sda1
+mkfs.ext4 /dev/sda2
+
+mount /dev/sda2 /mnt
+mkdir -p /mnt/boot
+mount /dev/sda1 /mnt/boot</pre>
+
+    <h3>2. base folders (easy way with script)</h3>
+    <p>run my script to make base folders and copy nul-pkg:</p>
+    <pre>nul-strap /mnt</pre>
+
+    <h3>2. base folders (manual way if u hate scripts)</h3>
+    <p>if u dont trust scripts do all commands by hand:</p>
+    <pre>mkdir -p /mnt/bin /mnt/sbin /mnt/usr/bin /mnt/usr/sbin \
+         /mnt/etc/nulpkg/pkgbuilds /mnt/var/db/nul-pkg \
+         /mnt/proc /mnt/sys /mnt/dev /mnt/tmp /mnt/root
+
+chmod 1777 /mnt/tmp
+
+cat &lt;&lt; "EOF" &gt; /mnt/etc/os-release
+NAME="Nul Linux"
+PRETTY_NAME="Nul Linux"
+ID=nul
+EOF
+
+cp /usr/bin/nul-pkg /mnt/usr/bin/nul-pkg
+chmod +x /mnt/usr/bin/nul-pkg
+cp -r /etc/nulpkg/pkgbuilds/* /mnt/etc/nulpkg/pkgbuilds/</pre>
+
+    <h3>3. install base stuff</h3>
+    <pre>NUL_ROOT=/mnt nul-pkg install busybox
+NUL_ROOT=/mnt nul-pkg install neofetch</pre>
+
+    <h3>4. fstab</h3>
+    <pre>cat &lt;&lt; "EOF" &gt; /mnt/etc/fstab
+/dev/sda2   /       ext4    defaults        0 1
+/dev/sda1   /boot   vfat    defaults        0 2
+proc        /proc   proc    defaults        0 0
+sysfs       /sys    sysfs   defaults        0 0
+EOF</pre>
+
+    <hr>
+
+    <h2 id="pkg">wiki: nul-pkg</h2>
+    <p>no dependency hell. recipes live in <code>/etc/nulpkg/pkgbuilds/&lt;name&gt;.pkgbuild</code>.</p>
+
+    <pre># download, build and install in one command
+nul-pkg install neofetch
+
+# only build to /tmp/nul-build/&lt;name&gt;.tar
+nul-pkg build neofetch
+
+# install local tar archive
+nul-pkg install /tmp/nul-build/neofetch.tar
+
+# install to other root
+NUL_ROOT=/mnt nul-pkg install neofetch
+
+# clean remove
+nul-pkg remove neofetch</pre>
+
+    <h3>example .pkgbuild</h3>
+    <pre>pkgname="neofetch"
+pkgver="7.1.0"
+source="https://github.com"
+
+build() {
+    make DESTDIR="$1" PREFIX=/usr install
+}</pre>
+
+    <hr>
+
+    <h2 id="kernel">wiki: build linux kernel</h2>
+    <p>want custom kernel without bloat? compile ur own from <a href="https://kernel.org">kernel.org</a>.</p>
+
+    <h3>1. get source</h3>
+    <p>u need <code>gcc make bc bison flex perl</code>:</p>
+    <pre>curl -fLO https://kernel.org
+tar -xf linux-6.12.6.tar.xz
+cd linux-6.12.6</pre>
+
+    <h3>2. config</h3>
+    <pre>make mrproper
+make defconfig
+make menuconfig</pre>
+    <p>enable ur disk driver (nvme/ahci) and fs (ext4/xfs), turn off useless stuff.</p>
+
+    <h3>3. compile and install</h3>
+    <pre>make -j"$(nproc)"
+make INSTALL_MOD_PATH=/mnt modules_install
+cp arch/x86/boot/bzImage /mnt/boot/vmlinuz-nul</pre>
+
+    <h3>4. grub</h3>
+    <pre>grub-install --target=x86_64-efi --efi-directory=/mnt/boot --boot-directory=/mnt/boot --removable
+
+cat &lt;&lt; "EOF" &gt; /mnt/boot/grub/grub.cfg
+set timeout=3
+set default=0
+
+menuentry "nul linux" {
+    linux /vmlinuz-nul root=/dev/sda2 ro quiet
+}
+EOF</pre>
+    <p>now <code>umount -R /mnt</code> and <code>reboot</code>.</p>
+
+    <hr>
+
+    <h2 id="logo">wiki: ascii logo</h2>
+    <p>official whale mascot. save to <code>/etc/nul-ascii</code> or run <code>neofetch --ascii /etc/nul-ascii --ascii_colors 5 13</code>:</p>
+    <pre>          .
+         ":"
+       ___:____     |"\/"|
+     ,'        `.    \  /
+
+     |  O        \___/  |
+   ~^~^~^~^~^~^~^~^~^~^~^~^~</pre>
+
+    <hr>
+
+    <p><small>made by <a href="https://github.com/neverslopxd">neverslop</a> // gpl-2.0</small></p>
+
 </body>
 </html>
