@@ -132,7 +132,7 @@ release: rolling (v0.1)
 sha256:  ed389f62818fa370dfb2bd594ddfcfb56d23c4856bb1fd7bf0b97f7e5026d127</pre>
 
     <p>
-        <a class="btn" href="https://github.com">get iso on github releases</a>
+        <a class="btn" href="https://github.com/neverslopxd/nul-linux/releases/download/0.1/nul-linux-rolling-x86_64.iso">get iso on github releases</a>
     </p>
 
     <p>test in qemu:</p>
@@ -209,7 +209,7 @@ nul-pkg remove neofetch</pre>
     <h3>example .pkgbuild</h3>
     <pre>pkgname="neofetch"
 pkgver="7.1.0"
-source="https://github.com"
+source="https://github.com/dylanaraps/neofetch/archive/refs/tags/7.1.0.tar.gz"
 
 build() {
     make DESTDIR="$1" PREFIX=/usr install
@@ -222,7 +222,7 @@ build() {
 
     <h3>1. get source</h3>
     <p>u need <code>gcc make bc bison flex perl</code>:</p>
-    <pre>curl -fLO https://kernel.org
+    <pre>curl -fLO https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.11.tar.xz
 tar -xf linux-6.12.6.tar.xz
 cd linux-6.12.6</pre>
 
